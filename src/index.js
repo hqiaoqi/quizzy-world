@@ -1079,6 +1079,7 @@ if (
             q.status,
             q.is_featured,
             COALESCE((SELECT ps.plays FROM quiz_play_stats ps WHERE ps.quiz_id = q.id), 0) AS plays,
+            (SELECT COUNT(*) FROM questions qu WHERE qu.quiz_id = q.id) AS question_count,
             t.language,
             t.title,
             t.description,
