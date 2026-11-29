@@ -702,6 +702,17 @@ if (
         return json({success:true,id:saved.meta?.last_row_id,notified,notificationStatus},201,origin);
       }
 
+      if (path === "/api/admin/submissions" && request.method === "DELETE") {
+        const admin = await authenticateAdmin(request, env);
+        if (!admin || admin.role !== "admin") return json({error:"Unauthorized"},401,origin);
+        const body = await readBody(request);
+        const id = Number(body.id);
+        if (!Number.isInteger(id) || id <= 0) return json({error:"投稿 ID 不正確"},400,origin);
+        const result = await env.DB.prepare("DELETE FROM quiz_submissions WHERE id = ?").bind(id).run();
+        if (!result.meta?.changes) return json({error:"找不到投稿"},404,origin);
+        return json({success:true},200,origin);
+      }
+
       if (path === "/api/admin/submissions" && request.method === "GET") {
         const admin = await authenticateAdmin(request, env);
         if (!admin || admin.role !== "admin") return json({error:"Unauthorized"},401,origin);
