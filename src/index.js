@@ -542,7 +542,17 @@ if (
           `).bind(slug, title).first();
 
           if (existing) {
-            skipped.push({ slug, title, reason: existing.slug === slug ? "slug_exists" : "title_exists" });
+            if (existing.slug === slug) {
+              await env.DB.prepare(`
+                UPDATE quiz_translations
+                SET title = ?, description = ?
+                WHERE quiz_id = (SELECT id FROM quizzes WHERE slug = ?)
+                  AND language = 'zh-TW'
+              `).bind(title, String(quiz.description).trim(), slug).run();
+              skipped.push({ slug, title, reason: "updated_existing" });
+            } else {
+              skipped.push({ slug, title, reason: "title_exists" });
+            }
             continue;
           }
 
