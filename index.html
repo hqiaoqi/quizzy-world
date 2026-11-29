@@ -963,7 +963,7 @@ async function importAdminQuizzes17(){
     const response=await fetch(`${API_BASE}/admin/quizzes/batch`,{method:"POST",headers:{"Authorization":`Bearer ${token}`,"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(batch)});
     const data=await response.json();
     if(response.status===401){sessionStorage.removeItem(ADMIN_TOKEN_KEY);sessionStorage.removeItem(ADMIN_EXPIRY_KEY);throw new Error("登入已逾期，請重新登入。");}
-    if(!response.ok||data.success!==true)throw new Error(data.error||`匯入失敗（HTTP ${response.status}）`);
+    if(!response.ok||data.success!==true){const diagnostic=[data.error||`匯入失敗（HTTP ${response.status}）`,data.failed_slug?`失敗測驗：${data.failed_slug}`:"",data.detail?`資料庫錯誤：${data.detail}`:""].filter(Boolean).join("\\n");throw new Error(diagnostic);}
     alert(`匯入完成：新增 ${data.created_count} 個，略過重複 ${data.skipped_count} 個。`);
     await loadAdminQuizzes();
   }catch(error){alert(error.message||"匯入失敗，請稍後再試。");}
