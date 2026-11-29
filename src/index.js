@@ -620,6 +620,17 @@ if (
               error: "資料庫寫入失敗",
               failed_slug: slug,
               detail: String(dbError?.message || dbError || "Unknown D1 error").slice(0, 300),
+              incoming_category_id: quiz.category_id,
+              category_ids: (await env.DB.prepare("SELECT id FROM categories").all().catch(() => ({results:[]}))).results.map(row => row.id),
+              foreign_keys: {
+                quizzes: (await env.DB.prepare("PRAGMA foreign_key_list(quizzes)").all().catch(() => ({results:[]}))).results,
+                quiz_translations: (await env.DB.prepare("PRAGMA foreign_key_list(quiz_translations)").all().catch(() => ({results:[]}))).results,
+                questions: (await env.DB.prepare("PRAGMA foreign_key_list(questions)").all().catch(() => ({results:[]}))).results,
+                question_translations: (await env.DB.prepare("PRAGMA foreign_key_list(question_translations)").all().catch(() => ({results:[]}))).results,
+                options: (await env.DB.prepare("PRAGMA foreign_key_list(options)").all().catch(() => ({results:[]}))).results,
+                results: (await env.DB.prepare("PRAGMA foreign_key_list(results)").all().catch(() => ({results:[]}))).results,
+                result_translations: (await env.DB.prepare("PRAGMA foreign_key_list(result_translations)").all().catch(() => ({results:[]}))).results
+              },
               created_count: created.length,
               created,
               skipped
