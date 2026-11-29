@@ -430,6 +430,14 @@ button:active:not(:disabled){transform:translateY(0) scale(.97)}
 #servicesPage .services-steps li small{display:block!important;margin-top:5px!important;font-size:13px!important}
 #servicesPage .services-contact{margin-top:46px!important;padding:25px!important}
 @media(max-width:650px){#servicesPage .services-intro{grid-template-columns:1fr!important;gap:10px!important}#servicesPage .services-intro .services-kicker,#servicesPage .services-intro h2,#servicesPage .services-intro p{grid-column:1!important}#servicesPage .services-intro h2{margin-top:8px!important}#servicesPage .services-work-item{grid-template-columns:1fr!important}#servicesPage .services-work-preview{min-height:200px}#servicesPage .services-prices{grid-template-columns:1fr!important}#servicesPage .services-type-card{grid-template-columns:42px minmax(0,1fr)!important}}
+
+/* Put pricing and cooperation process side-by-side */
+#servicesPage .services-pricing-dark + .services-block{display:block!important}
+#servicesPage .services-pricing-dark,#servicesPage .services-pricing-dark + .services-block{box-sizing:border-box!important;width:calc(50% - 12px)!important;display:inline-block!important;vertical-align:top!important;margin-top:42px!important}
+#servicesPage .services-pricing-dark{margin-right:20px!important}
+#servicesPage .services-pricing-dark + .services-block{padding:0!important}
+#servicesPage .services-pricing-dark + .services-block .services-steps{grid-template-columns:1fr!important}
+@media(max-width:760px){#servicesPage .services-pricing-dark,#servicesPage .services-pricing-dark + .services-block{width:100%!important;display:block!important;margin-right:0!important}}
 </style>
 <style id="god-collection-css">.god-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.god-card{position:relative;overflow:hidden;padding:16px 10px!important;border-radius:18px;background:linear-gradient(145deg,#faf5ff,#fff7f2)!important;min-height:155px}.god-card-art{width:76px!important;height:76px!important;border-radius:22px!important;background:radial-gradient(circle at 30% 25%,#fff,#d8c5f7 45%,#9d82cb)!important;font-size:36px!important;filter:none!important;opacity:1!important;color:#fff;box-shadow:0 8px 20px #b9a2d455}.god-card.locked .god-card-art{background:linear-gradient(145deg,#eee9f5,#d9d1e4)!important;color:#91869f;font-size:30px!important;opacity:.8!important}.god-card.locked{opacity:.85}.god-card strong{font-size:12px!important;margin-top:5px}.god-card small{font-size:10px!important;line-height:1.4}.god-card-number{display:block;margin-top:8px;font-size:9px;color:#a79ab5;letter-spacing:.12em}@media(max-width:600px){.god-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head>
 <body class="view-home">
