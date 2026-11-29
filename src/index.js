@@ -773,64 +773,6 @@ if (
       }
 
 
-      // 管理員專用：只修復測驗 A（slug=soul-type）的結果文字，不修改 planet-resident 或其他測驗。
-      if (path === "/api/admin/quizzes/soul-type/repair-results" && request.method === "POST") {
-        const admin = await authenticateAdmin(request, env);
-        if (!admin || admin.role !== "admin") return json({ error: "Unauthorized" }, 401, origin);
-
-        const quiz = await env.DB.prepare(`
-          SELECT q.id, qt.title
-          FROM quizzes q
-          LEFT JOIN quiz_translations qt ON qt.quiz_id = q.id AND qt.language = 'zh-TW'
-          WHERE q.slug = 'soul-type'
-          LIMIT 1
-        `).first();
-        if (!quiz || quiz.title !== "如果你的靈魂住在一個星球，那會是哪裡？") {
-          return json({ error: "測驗 A 未通過 slug 與標題確認，未修改資料。" }, 409, origin);
-        }
-
-        const current = await env.DB.prepare(`
-          SELECT r.result_order, rt.title
-          FROM results r
-          LEFT JOIN result_translations rt ON rt.result_id = r.id AND rt.language = 'zh-TW'
-          WHERE r.quiz_id = ?
-          ORDER BY r.result_order
-        `).bind(quiz.id).all();
-        const rows = current.results || [];
-        const currentTitles = rows.map(row => row.title);
-        const previousTitles = ["星際探索者", "月光觀察家", "陽光行動派", "夢境創造家"];
-        const targetTitles = ["月光觀察員", "雲海漫遊家", "星際外交官", "軌道工程師"];
-        if (rows.length !== 4 || rows.some((row, index) => Number(row.result_order) !== index || !row.title)) {
-          return json({ error: "測驗 A 結果資料未符合預期的 0–3 順序，未修改資料。" }, 409, origin);
-        }
-        const alreadyFixed = targetTitles.every((title, index) => currentTitles[index] === title);
-        if (!alreadyFixed && !previousTitles.every((title, index) => currentTitles[index] === title)) {
-          return json({ error: "測驗 A 的結果已與預期資料不同，為避免覆蓋其他修改，未寫入。" }, 409, origin);
-        }
-
-        const targetResults = [
-          { title: "月光觀察員", description: "你習慣先看、先感受，再找到適合自己的方向。細心是優勢；有些答案得走出去才會出現，不必等到全部想透。" },
-          { title: "雲海漫遊家", description: "你喜歡帶著好奇走進新的風景，常能從旅程中發現意想不到的可能。保留一點休息與停留，讓每段探索都成為自己的故事。" },
-          { title: "星際外交官", description: "你擅長在交流中建立連結，願意理解不同星球的想法。溫暖的溝通是你的天賦，也記得讓自己的需要同樣被聽見。" },
-          { title: "軌道工程師", description: "你享受把想法變成穩定運作的計畫，能用細心與行動讓事情一步步成形。按自己的節奏前進，也為意外留些彈性。" }
-        ];
-        if (!alreadyFixed) {
-          await env.DB.batch(targetResults.map((result, index) => env.DB.prepare(`
-            UPDATE result_translations
-            SET title = ?, description = ?
-            WHERE result_id = (
-              SELECT id FROM results WHERE quiz_id = ? AND result_order = ?
-            ) AND language = 'zh-TW'
-          `).bind(result.title, result.description, quiz.id, index)));
-        }
-        return json({
-          success: true,
-          quiz: { id: quiz.id, slug: "soul-type", title: quiz.title },
-          updated: alreadyFixed ? 0 : 4,
-          results: targetResults.map((result, result_order) => ({ result_order, ...result }))
-        }, 200, origin);
-      }
-
       // 管理後台：匯出完整測驗資料（題目、選項與結果），供封面與結果圖卡製作使用
       if (path === "/api/admin/export-results" && request.method === "GET") {
         const admin = await authenticateAdmin(request, env);
@@ -973,6 +915,64 @@ if (
         await env.DB.prepare("INSERT INTO quiz_play_stats (quiz_id, plays) VALUES (?, 1) ON CONFLICT(quiz_id) DO UPDATE SET plays = plays + 1").bind(quiz.id).run();
         const updated = await env.DB.prepare("SELECT plays FROM quiz_play_stats WHERE quiz_id = ?").bind(quiz.id).first();
         return json({ success: true, plays: Number(updated?.plays || 0) }, 200, origin);
+      }
+
+      // 管理員專用：只修復測驗 A（slug=soul-type）的結果文字，不修改 planet-resident 或其他測驗。
+      if (path === "/api/admin/quizzes/soul-type/repair-results" && request.method === "POST") {
+        const admin = await authenticateAdmin(request, env);
+        if (!admin || admin.role !== "admin") return json({ error: "Unauthorized" }, 401, origin);
+
+        const quiz = await env.DB.prepare(`
+          SELECT q.id, qt.title
+          FROM quizzes q
+          LEFT JOIN quiz_translations qt ON qt.quiz_id = q.id AND qt.language = 'zh-TW'
+          WHERE q.slug = 'soul-type'
+          LIMIT 1
+        `).first();
+        if (!quiz || quiz.title !== "如果你的靈魂住在一個星球，那會是哪裡？") {
+          return json({ error: "測驗 A 未通過 slug 與標題確認，未修改資料。" }, 409, origin);
+        }
+
+        const current = await env.DB.prepare(`
+          SELECT r.result_order, rt.title
+          FROM results r
+          LEFT JOIN result_translations rt ON rt.result_id = r.id AND rt.language = 'zh-TW'
+          WHERE r.quiz_id = ?
+          ORDER BY r.result_order
+        `).bind(quiz.id).all();
+        const rows = current.results || [];
+        const currentTitles = rows.map(row => row.title);
+        const previousTitles = ["星際探索者", "月光觀察家", "陽光行動派", "夢境創造家"];
+        const targetTitles = ["月光觀察員", "雲海漫遊家", "星際外交官", "軌道工程師"];
+        if (rows.length !== 4 || rows.some((row, index) => Number(row.result_order) !== index || !row.title)) {
+          return json({ error: "測驗 A 結果資料未符合預期的 0–3 順序，未修改資料。" }, 409, origin);
+        }
+        const alreadyFixed = targetTitles.every((title, index) => currentTitles[index] === title);
+        if (!alreadyFixed && !previousTitles.every((title, index) => currentTitles[index] === title)) {
+          return json({ error: "測驗 A 的結果已與預期資料不同，為避免覆蓋其他修改，未寫入。" }, 409, origin);
+        }
+
+        const targetResults = [
+          { title: "月光觀察員", description: "你習慣先看、先感受，再找到適合自己的方向。細心是優勢；有些答案得走出去才會出現，不必等到全部想透。" },
+          { title: "雲海漫遊家", description: "你喜歡帶著好奇走進新的風景，常能從旅程中發現意想不到的可能。保留一點休息與停留，讓每段探索都成為自己的故事。" },
+          { title: "星際外交官", description: "你擅長在交流中建立連結，願意理解不同星球的想法。溫暖的溝通是你的天賦，也記得讓自己的需要同樣被聽見。" },
+          { title: "軌道工程師", description: "你享受把想法變成穩定運作的計畫，能用細心與行動讓事情一步步成形。按自己的節奏前進，也為意外留些彈性。" }
+        ];
+        if (!alreadyFixed) {
+          await env.DB.batch(targetResults.map((result, index) => env.DB.prepare(`
+            UPDATE result_translations
+            SET title = ?, description = ?
+            WHERE result_id = (
+              SELECT id FROM results WHERE quiz_id = ? AND result_order = ?
+            ) AND language = 'zh-TW'
+          `).bind(result.title, result.description, quiz.id, index)));
+        }
+        return json({
+          success: true,
+          quiz: { id: quiz.id, slug: "soul-type", title: quiz.title },
+          updated: alreadyFixed ? 0 : 4,
+          results: targetResults.map((result, result_order) => ({ result_order, ...result }))
+        }, 200, origin);
       }
 
       if (request.method !== "GET") {
