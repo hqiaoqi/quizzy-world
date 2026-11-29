@@ -423,24 +423,7 @@ button:active:not(:disabled){transform:translateY(0) scale(.97)}
     <div class="admin-status"><strong>登入驗證成功</strong><br>目前已連接測驗資料庫清單。此階段先提供查看與重新載入，尚未開放新增、編輯、發布或下架。</div>
 
     <section class="admin-submissions-panel"><div class="admin-list-head"><h2>社群投稿收件匣</h2><button class="admin-secondary" id="adminSubmissionsRefresh" type="button">更新投稿</button></div><div id="adminSubmissionList" class="admin-quiz-list">登入後載入投稿。</div></section>
-<div class="admin-list-head"><h2>新增測驗</h2></div>
-    <form id="adminCreateQuizForm" class="admin-create-form">
-      <div class="form-grid">
-        <div class="admin-field"><label for="createTitle">測驗名稱</label><input id="createTitle" maxlength="80" required placeholder="例如：你的隱藏人格是？"></div>
-        <div class="admin-field"><label for="createSlug">Slug（可留空自動產生）</label><input id="createSlug" maxlength="80" placeholder="例如：hidden-personality"></div>
-        <div class="admin-field"><label for="createCategory">分類</label><select id="createCategory"><option value="personality">人格性格</option><option value="love">愛情關係</option><option value="emotion">情緒心理</option><option value="subconscious">潛意識</option><option value="career">職涯天賦</option><option value="social">人際關係</option><option value="fun">趣味娛樂</option></select></div>
-        <div class="admin-field"><label for="createEmoji">封面 Emoji</label><input id="createEmoji" maxlength="4" value="✨" required></div>
-        <div class="admin-field" style="grid-column:1/-1"><label for="createDescription">測驗簡介</label><textarea id="createDescription" maxlength="300" required placeholder="簡單介紹這個測驗"></textarea></div>
-      </div>
-      
-      <div id="adminQuestionFields"></div>
-      <h3 style="font-size:16px;margin:24px 0 8px">測驗結果（4 組）</h3>
-      <div id="adminResultFields" class="form-grid"></div>
-      <div class="admin-field"><label for="createStatus">儲存方式</label><select id="createStatus"><option value="draft">儲存為草稿</option><option value="published">直接發布</option></select></div>
-      <div class="admin-error" id="adminCreateError" role="alert"></div>
-      <button class="admin-submit" id="adminCreateButton" type="submit">建立測驗</button>
-    </form>
-    <div class="admin-list-head"><h2>測驗內容</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="admin-refresh" id="adminExportResultsButton" type="button">匯出結果資料</button><button class="admin-refresh" id="adminRefreshButton" type="button">重新載入</button></div></div>
+<div class="admin-list-head"><h2>測驗內容</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="admin-refresh" id="adminExportResultsButton" type="button">匯出結果資料</button><button class="admin-refresh" id="adminRefreshButton" type="button">重新載入</button></div></div>
     <div id="adminQuizList" class="admin-quiz-list"><div class="admin-list-message">載入測驗清單中…</div></div>
     <p style="margin-top:20px"><a href="/" style="color:#c75e8b;text-decoration:none;font-weight:800">← 返回測驗首頁</a></p>
   </div>
@@ -780,9 +763,6 @@ async function initAdminPage(){
   document.getElementById("adminLogoutButton").addEventListener("click",handleAdminLogout);
   document.getElementById("adminRefreshButton").addEventListener("click",loadAdminQuizzes);
   document.getElementById("adminExportResultsButton").addEventListener("click",exportAdminResults);
-  buildAdminCreateFields(7);
-
-  document.getElementById("adminCreateQuizForm").addEventListener("submit",handleAdminCreateQuiz);
   if(!await verifyAdminSession()){document.getElementById("adminLoginCard").hidden=false;document.getElementById("adminDashboard").hidden=true;}
 }
 async function submitQuizIdea(event){event.preventDefault();const status=document.getElementById("submissionStatus");const title=document.getElementById("submissionTitle").value.trim();const detail=document.getElementById("submissionDetail").value.trim();const email=document.getElementById("submissionEmail").value.trim();status.textContent="投稿送出中…";try{const res=await fetch(API_BASE+"/submissions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title,detail,email})});const data=await res.json();if(!res.ok||!data.success)throw new Error(data.error||"送出失敗");event.target.reset();status.textContent=data.notified?"投稿已成功收到，謝謝你的提案！":"投稿已成功收到，謝謝你的提案！（通知郵件暫時未送出，資料已保存。）";}catch(err){status.textContent="投稿送出失敗，請稍後再試。";}}document.getElementById("quizSubmissionForm")?.addEventListener("submit",submitQuizIdea);async function loadAdminSubmissions(){const el=document.getElementById("adminSubmissionList"),token=getAdminToken();if(!el)return;if(!token){el.textContent="請先登入管理員。";return;}el.textContent="載入投稿中…";try{const res=await fetch(API_BASE+"/admin/submissions",{headers:{"Authorization":"Bearer "+token}});const data=await res.json();if(!res.ok||!data.success)throw new Error(data.error||"讀取失敗");const rows=data.data||[];el.innerHTML=rows.length?rows.map(x=>'<article class="admin-submission-row"><h3>'+escapeAdminText(x.title)+'</h3><div class="admin-submission-meta">投稿時間：'+escapeAdminText(x.created_at)+' · Email：'+escapeAdminText(x.email||"未提供")+'</div><div class="admin-submission-detail">'+escapeAdminText(x.detail)+'</div></article>').join(""):'目前沒有投稿。';}catch(err){el.textContent="投稿讀取失敗："+err.message;}}document.getElementById("adminSubmissionsRefresh")?.addEventListener("click",loadAdminSubmissions);
