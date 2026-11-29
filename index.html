@@ -774,7 +774,7 @@ function chooseAnswer(i){
 }
 function previousQuestion(){if(currentQ>0){currentQ--;renderQuestion()}}
 function nextQuestion(){if(answers[currentQ]===undefined)return;if(currentQ<currentQuiz.questions.length-1){currentQ++;renderQuestion()}else showResult()}
-function isPlanetResidentQuiz(q){return String(q?.slug||q?.id||"").toLowerCase().includes("planet-resident")||String(q?.title||"").includes("靈魂住在一個星球")||String(q?.title||"").includes("星球");}
+function isPlanetResidentQuiz(q){const slug=String(q?.slug||q?.id||"").toLowerCase(),title=String(q?.title||q?.title_zh||"");const resultNames=(q?.results||[]).map(r=>String(r?.name||r?.title_zh||r?.title||""));return slug.includes("planet-resident")||title.includes("靈魂住在一個星球")||title.includes("星球")||["月光觀察員","雲海漫遊家","星際外交官","軌道工程師"].some(n=>resultNames.includes(n));}
 function planetResidentImageForResult(r,idx){const name=String(r?.name||r?.title_zh||r?.title||"").trim();const map={"月光觀察員":"moonlight-observer.png","雲海漫遊家":"cloud-sea-traveler.png","星際外交官":"interstellar-diplomat.png","軌道工程師":"orbital-engineer.png"};return map[name]||["moonlight-observer.png","cloud-sea-traveler.png","interstellar-diplomat.png","orbital-engineer.png"][idx]||"moonlight-observer.png";}
 function showResult(){
  const config=currentQuiz.scoring_config||{},mapping=config.answer_index_to_result_index||[0,1,2,3],counts=[0,0,0,0];
