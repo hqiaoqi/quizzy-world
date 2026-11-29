@@ -2,12 +2,12 @@
   "version": 1,
   "quizzes": [
     {
-      "title": "你在陌生環境中，最先展現哪一面？",
+      "title": "你在陌生環境的第一印象？",
       "slug": "stranger-first-face",
       "category_id": "personality",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "從第一次走進新教室、聚會或工作場合開始，看看你會用什麼方式靠近新環境。這不是性格定型，而是陪你發現：面對未知時，哪一種自然反應最能讓你安心。",
+      "description": "看看你面對陌生環境時，最自然的反應。",
       "questions": [
         {
           "text": "剛走進一個陌生聚會時，你通常會怎麼開始？",
@@ -93,12 +93,12 @@
       ]
     },
     {
-      "title": "如果你的性格是一種天氣，會是什麼？",
+      "title": "你的性格像哪種天氣？",
       "slug": "weather-personality",
       "category_id": "personality",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "用天氣比喻性格，看看你帶給自己與周圍的氛圍。晴朗、微風、雲影或細雨都各有節奏；測驗邀請你辨認近期較常出現的特質，不替你下定義。",
+      "description": "用天氣比喻你的性格與日常氛圍。",
       "questions": [
         {
           "text": "剛走進一個陌生聚會時，你通常會怎麼開始？",
@@ -184,12 +184,12 @@
       ]
     },
     {
-      "title": "你做決定時，真正依靠的是什麼？",
+      "title": "你做決定靠什麼？",
       "slug": "decision-compass",
       "category_id": "personality",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "從日常的小選擇到重要轉彎，探索你常用的內在指南針。沒有哪種決定方式比較好；看見自己的依據，就更容易做出貼近當下需要的選擇。",
+      "description": "看看你做選擇時最常依靠的內在指南。",
       "questions": [
         {
           "text": "剛走進一個陌生聚會時，你通常會怎麼開始？",
@@ -275,12 +275,12 @@
       ]
     },
     {
-      "title": "你在戀愛中最需要哪種安全感？",
+      "title": "你需要哪種戀愛安全感？",
       "slug": "love-security",
       "category_id": "love",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "每個人感到安心的方式都不同。這份測驗從溝通、相處與日常支持出發，陪你辨認親密關係中最重視的連結方式，讓需要更容易被溫柔說出來。",
+      "description": "探索讓你在親密關係中安心的方式。",
       "questions": [
         {
           "text": "在親密關係裡，哪一刻最讓你感到被放在心上？",
@@ -366,12 +366,12 @@
       ]
     },
     {
-      "title": "如果愛情是一場旅行，你會怎麼走？",
+      "title": "你的戀愛旅行風格",
       "slug": "love-journey",
       "category_id": "love",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "把戀愛想成一趟兩人旅程：有人喜歡先訂好路線，有人享受沿途發現。透過相處節奏與面對變化的方式，看看你嚮往怎樣並肩前行。",
+      "description": "看看你期待怎樣與伴侶一起走過旅程。",
       "questions": [
         {
           "text": "在親密關係裡，哪一刻最讓你感到被放在心上？",
@@ -462,7 +462,7 @@
       "category_id": "love",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "回想讓你心動的相處片刻，探索你容易被哪種關係氛圍吸引。測驗聚焦在互動偏好與生活節奏，沒有標準答案，也不預言你會遇見誰。",
+      "description": "找出最容易讓你心動的相處氛圍。",
       "questions": [
         {
           "text": "在親密關係裡，哪一刻最讓你感到被放在心上？",
@@ -548,12 +548,12 @@
       ]
     },
     {
-      "title": "當生活突然失控，你會怎麼找回自己？",
+      "title": "失控時，你如何找回自己？",
       "slug": "life-reset",
       "category_id": "emotion",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "計畫被打亂時，每個人都需要不同的重新安頓方式。從情緒、身體與日常支持出發，看看哪些小步驟能幫你找回一點掌握感；結果是探索提示，不是評量。",
+      "description": "看看生活被打亂時，你如何重新安頓自己。",
       "questions": [
         {
           "text": "計畫突然改變時，你通常先做什麼？",
@@ -639,12 +639,12 @@
       ]
     },
     {
-      "title": "你最近最需要被補充的是哪種能量？",
+      "title": "你需要哪種能量補給？",
       "slug": "energy-refill",
       "category_id": "emotion",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "日常的忙碌可能讓不同面向的自己需要休息。這份小測驗透過你偏好的補給方式，提醒你近期可以多照顧哪一種能量，答案可隨生活變化。",
+      "description": "探索最近最能讓你恢復精神的方式。",
       "questions": [
         {
           "text": "計畫突然改變時，你通常先做什麼？",
@@ -730,12 +730,12 @@
       ]
     },
     {
-      "title": "你習慣如何處理那些說不出口的情緒？",
+      "title": "你如何處理說不出口的情緒？",
       "slug": "unspoken-feelings",
       "category_id": "emotion",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "有些感受還沒準備好被說出來，也仍然值得被理解。透過你整理情緒的習慣，探索較舒服的表達入口；結果不代表好壞，更不作為心理診斷。",
+      "description": "看看你面對難以表達的情緒時，習慣如何反應。",
       "questions": [
         {
           "text": "計畫突然改變時，你通常先做什麼？",
@@ -821,12 +821,12 @@
       ]
     },
     {
-      "title": "如果你的內心是一座房間，現在會是什麼樣子？",
+      "title": "你的內心房間是什麼樣子？",
       "slug": "inner-room",
       "category_id": "subconscious",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "用房間作為想像，看看近期內在生活最需要什麼：更多光線、安靜角落、交流空間，或重新整理。這是一場輕柔的自我探索，不是對潛意識的診斷。",
+      "description": "透過想像，探索你近期的內在狀態。",
       "questions": [
         {
           "text": "如果走進內心的房間，你第一眼會注意到？",
@@ -912,12 +912,12 @@
       ]
     },
     {
-      "title": "你總是反覆遇見的生活課題是什麼？",
+      "title": "你反覆遇見的生活課題？",
       "slug": "recurring-lessons",
       "category_id": "subconscious",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "有些情境會在不同階段再次出現，邀請我們用新方式回應。這份測驗從界線、選擇、耐心與表達等角度提供觀察線索，讓你看見成長方向而不責怪自己。",
+      "description": "看看生活中哪些課題可能一再出現。",
       "questions": [
         {
           "text": "如果走進內心的房間，你第一眼會注意到？",
@@ -1003,12 +1003,12 @@
       ]
     },
     {
-      "title": "如果不考慮薪水，你最想發揮哪種能力？",
+      "title": "不看薪水，你想發揮什麼能力？",
       "slug": "talent-without-pay",
       "category_id": "career",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "暫時把薪水與職稱放在一旁，想像更有投入感的工作內容。探索你容易投入的能力與貢獻方式，結果可作為職涯對話的起點，不替你決定方向。",
+      "description": "探索你最想投入、最自然發揮的能力。",
       "questions": [
         {
           "text": "一項任務最吸引你的部分通常是？",
@@ -1094,12 +1094,12 @@
       ]
     },
     {
-      "title": "你在團隊中最不可替代的角色是什麼？",
+      "title": "你在團隊中的角色？",
       "slug": "team-role",
       "category_id": "career",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "團隊合作不只有帶頭或執行，還包含許多讓事情變好的角色。從溝通、創意、整理與協作方式，看見你常帶來的價值；不同情境也會展現不同面向。",
+      "description": "看看你在合作中最常帶來的價值。",
       "questions": [
         {
           "text": "一項任務最吸引你的部分通常是？",
@@ -1185,12 +1185,12 @@
       ]
     },
     {
-      "title": "你在朋友眼中，可能是什麼樣的存在？",
+      "title": "你是朋友眼中的哪種人？",
       "slug": "friend-presence",
       "category_id": "social",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "從朋友相處時的小細節，看看你常帶來哪一種陪伴感。這不是替友情貼標籤，而是整理你表達關心的方式，也看見朋友可能珍惜你的地方。",
+      "description": "從友情互動看看你帶給朋友的陪伴感。",
       "questions": [
         {
           "text": "朋友遇到煩惱來找你時，你多半先？",
@@ -1276,12 +1276,12 @@
       ]
     },
     {
-      "title": "你如何判斷一段友情值得長久？",
+      "title": "你重視友情的哪些條件？",
       "slug": "lasting-friendship",
       "category_id": "social",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "友情的長久不只看認識多久，也包含彼此是否能自在做自己。從信任、相處、互助與尊重差異出發，探索你重視的友情基礎。",
+      "description": "探索你判斷友情能否長久的關鍵。",
       "questions": [
         {
           "text": "朋友遇到煩惱來找你時，你多半先？",
@@ -1367,12 +1367,12 @@
       ]
     },
     {
-      "title": "如果你住在宇宙裡，會是哪一種星球居民？",
+      "title": "你是哪種星球居民？",
       "slug": "planet-resident",
       "category_id": "fun",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "想像你在宇宙裡選了一顆星球生活，看看你會替日常添上什麼風景。這是一場輕鬆的想像測驗，結果描繪你的生活偏好與小小超能力。",
+      "description": "想像你的宇宙生活，看看你是哪種居民。",
       "questions": [
         {
           "text": "選擇宇宙居住地時，你第一個想看的是？",
@@ -1458,12 +1458,12 @@
       ]
     },
     {
-      "title": "你的生活主角光環是哪一種？",
+      "title": "你的主角光環是哪一種？",
       "slug": "main-character",
       "category_id": "fun",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "每個人的主角時刻都不一樣：可能是勇敢開始、照亮身邊的人，也可能是默默把日常過好。看看你的故事常帶著哪種光，不需要和任何人比較。",
+      "description": "看看你的人生故事常帶著哪種主角特質。",
       "questions": [
         {
           "text": "選擇宇宙居住地時，你第一個想看的是？",
