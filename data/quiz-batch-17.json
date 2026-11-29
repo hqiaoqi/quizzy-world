@@ -2,12 +2,12 @@
   "version": 1,
   "quizzes": [
     {
-      "title": "第一次見面，你給人的印象是什麼？",
+      "title": "你在陌生環境的第一印象？",
       "slug": "stranger-first-face",
       "category_id": "personality",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "看看你面對陌生環境時，最自然的反應。",
+      "description": "探索你面對陌生環境時，最自然的反應與相處方式。",
       "questions": [
         {
           "text": "剛走進一個陌生聚會時，你通常會怎麼開始？",
@@ -93,12 +93,12 @@
       ]
     },
     {
-      "title": "如果你的性格是一種天氣，會是？",
+      "title": "你的性格像哪種天氣？",
       "slug": "weather-personality",
       "category_id": "personality",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "用天氣比喻你的性格與日常氛圍。",
+      "description": "用天氣描繪你的性格特質與生活中散發的氛圍。",
       "questions": [
         {
           "text": "剛走進一個陌生聚會時，你通常會怎麼開始？",
@@ -184,12 +184,12 @@
       ]
     },
     {
-      "title": "選擇困難時，你的腦袋在想什麼？",
+      "title": "你做決定靠什麼？",
       "slug": "decision-compass",
       "category_id": "personality",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "看看你做選擇時最常依靠的內在指南。",
+      "description": "看看你做選擇時，最常依靠哪種內在判斷方式。",
       "questions": [
         {
           "text": "剛走進一個陌生聚會時，你通常會怎麼開始？",
@@ -275,12 +275,12 @@
       ]
     },
     {
-      "title": "談戀愛時，你最缺哪一種安全感？",
+      "title": "你需要哪種戀愛安全感？",
       "slug": "love-security",
       "category_id": "love",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "探索讓你在親密關係中安心的方式。",
+      "description": "找出讓你在戀愛關係中感到安心與被重視的因素。",
       "questions": [
         {
           "text": "在親密關係裡，哪一刻最讓你感到被放在心上？",
@@ -366,12 +366,12 @@
       ]
     },
     {
-      "title": "如果和另一半旅行，你會是哪種旅伴？",
+      "title": "你的戀愛旅行風格",
       "slug": "love-journey",
       "category_id": "love",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "看看你期待怎樣與伴侶一起走過旅程。",
+      "description": "探索你期待與伴侶一起旅行時的相處節奏與方式。",
       "questions": [
         {
           "text": "在親密關係裡，哪一刻最讓你感到被放在心上？",
@@ -457,12 +457,12 @@
       ]
     },
     {
-      "title": "哪種戀愛氛圍最容易讓你暈船？",
+      "title": "你容易被哪種戀愛氛圍吸引？",
       "slug": "love-atmosphere",
       "category_id": "love",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "找出最容易讓你心動的相處氛圍。",
+      "description": "了解最容易讓你心動的戀愛氛圍與互動模式。",
       "questions": [
         {
           "text": "在親密關係裡，哪一刻最讓你感到被放在心上？",
@@ -548,12 +548,12 @@
       ]
     },
     {
-      "title": "人生突然失控，你會怎麼救場？",
+      "title": "失控時，你如何找回自己？",
       "slug": "life-reset",
       "category_id": "emotion",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "看看生活被打亂時，你如何重新安頓自己。",
+      "description": "看看生活陷入混亂時，你通常如何調整並找回自己。",
       "questions": [
         {
           "text": "計畫突然改變時，你通常先做什麼？",
@@ -639,12 +639,12 @@
       ]
     },
     {
-      "title": "你的精神電量，要靠什麼充回來？",
+      "title": "你需要哪種能量補給？",
       "slug": "energy-refill",
       "category_id": "emotion",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "探索最近最能讓你恢復精神的方式。",
+      "description": "找出能幫助你恢復精神與重新充電的日常方式。",
       "questions": [
         {
           "text": "計畫突然改變時，你通常先做什麼？",
@@ -730,12 +730,12 @@
       ]
     },
     {
-      "title": "那些說不出口的情緒，你都藏去哪了？",
+      "title": "你如何處理說不出口的情緒？",
       "slug": "unspoken-feelings",
       "category_id": "emotion",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "看看你面對難以表達的情緒時，習慣如何反應。",
+      "description": "探索你面對難以說出口的情緒時，習慣如何處理。",
       "questions": [
         {
           "text": "計畫突然改變時，你通常先做什麼？",
@@ -821,12 +821,12 @@
       ]
     },
     {
-      "title": "打開你的內心房間，裡面長什麼樣？",
+      "title": "你的內心房間是什麼樣子？",
       "slug": "inner-room",
       "category_id": "subconscious",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "透過想像，探索你近期的內在狀態。",
+      "description": "透過想像探索你的內在狀態與最近的心情風景。",
       "questions": [
         {
           "text": "如果走進內心的房間，你第一眼會注意到？",
@@ -912,12 +912,12 @@
       ]
     },
     {
-      "title": "人生一直重播的，是哪一道課題？",
+      "title": "你反覆遇見的生活課題？",
       "slug": "recurring-lessons",
       "category_id": "subconscious",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "看看生活中哪些課題可能一再出現。",
+      "description": "看看生活中哪些模式與課題，可能一再出現在你身上。",
       "questions": [
         {
           "text": "如果走進內心的房間，你第一眼會注意到？",
@@ -1003,12 +1003,12 @@
       ]
     },
     {
-      "title": "如果不為薪水，你最想做什麼？",
+      "title": "不看薪水，你想發揮什麼能力？",
       "slug": "talent-without-pay",
       "category_id": "career",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "探索你最想投入、最自然發揮的能力。",
+      "description": "探索不考慮薪水時，你最想投入的能力與方向。",
       "questions": [
         {
           "text": "一項任務最吸引你的部分通常是？",
@@ -1094,12 +1094,12 @@
       ]
     },
     {
-      "title": "在團隊裡，你是那個不可缺少的角色？",
+      "title": "你在團隊中的角色？",
       "slug": "team-role",
       "category_id": "career",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "看看你在合作中最常帶來的價值。",
+      "description": "看看你在團隊合作中，最常發揮的角色與價值。",
       "questions": [
         {
           "text": "一項任務最吸引你的部分通常是？",
@@ -1185,12 +1185,12 @@
       ]
     },
     {
-      "title": "在朋友眼中，你到底是什麼角色？",
+      "title": "你是朋友眼中的哪種人？",
       "slug": "friend-presence",
       "category_id": "social",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "從友情互動看看你帶給朋友的陪伴感。",
+      "description": "從友情互動探索你帶給朋友的陪伴與印象。",
       "questions": [
         {
           "text": "朋友遇到煩惱來找你時，你多半先？",
@@ -1276,12 +1276,12 @@
       ]
     },
     {
-      "title": "你的友情耐久度，靠什麼維持？",
+      "title": "你重視友情的哪些條件？",
       "slug": "lasting-friendship",
       "category_id": "social",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "探索你判斷友情能否長久的關鍵。",
+      "description": "找出你判斷友情能否長久相處時最重視的條件。",
       "questions": [
         {
           "text": "朋友遇到煩惱來找你時，你多半先？",
@@ -1367,12 +1367,12 @@
       ]
     },
     {
-      "title": "如果住在外星球，你會是哪種居民？",
+      "title": "你是哪種星球居民？",
       "slug": "planet-resident",
       "category_id": "fun",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "想像你的宇宙生活，看看你是哪種居民。",
+      "description": "想像你的宇宙日常，探索你會是哪種星球居民。",
       "questions": [
         {
           "text": "選擇宇宙居住地時，你第一個想看的是？",
@@ -1458,12 +1458,12 @@
       ]
     },
     {
-      "title": "你的人生主角設定，究竟是哪一款？",
+      "title": "你的主角光環是哪一種？",
       "slug": "main-character",
       "category_id": "fun",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
       "status": "published",
-      "description": "看看你的人生故事常帶著哪種主角特質。",
+      "description": "看看你的故事裡，最常展現哪種主角特質與魅力。",
       "questions": [
         {
           "text": "選擇宇宙居住地時，你第一個想看的是？",
