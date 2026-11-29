@@ -594,7 +594,20 @@ if (
             `).bind(slug, ri + 1, String(result.title).trim(), String(result.description).trim()));
           }
 
-          await env.DB.batch(statements);
+          try {
+            await env.DB.batch(statements);
+          } catch (dbError) {
+            console.error("Batch quiz import failed for slug:", slug, dbError);
+            return json({
+              success: false,
+              error: "資料庫寫入失敗",
+              failed_slug: slug,
+              detail: String(dbError?.message || dbError || "Unknown D1 error").slice(0, 300),
+              created_count: created.length,
+              created,
+              skipped
+            }, 500, origin);
+          }
           created.push({ slug, title });
         }
 
