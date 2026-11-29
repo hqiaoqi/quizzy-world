@@ -546,6 +546,23 @@ if (
             continue;
           }
 
+          // Confirm category_id exists in D1 before attempting inserts.
+          const categoryRow = await env.DB.prepare("SELECT id FROM categories WHERE id = ? LIMIT 1")
+            .bind(String(quiz.category_id).trim()).first();
+          if (!categoryRow) {
+            const categoryList = await env.DB.prepare("SELECT id FROM categories").all();
+            return json({
+              success: false,
+              error: "分類 ID 不存在於資料庫",
+              failed_slug: slug,
+              incoming_category_id: quiz.category_id,
+              available_category_ids: (categoryList.results || []).map(row => row.id),
+              created_count: created.length,
+              created,
+              skipped
+            }, 400, origin);
+          }
+
           const statements = [];
           statements.push(env.DB.prepare(`
             INSERT INTO quizzes
