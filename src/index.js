@@ -678,7 +678,7 @@ if (
           try {
             const mail = await fetch("https://api.resend.com/emails", {
               method:"POST", headers:{"Authorization":"Bearer "+env.RESEND_API_KEY,"Content-Type":"application/json"},
-              body:JSON.stringify({from:env.RESEND_FROM,to:[env.RESEND_TO || "hqiaoqi@gmail.com"],subject:"[Quizzy World 投稿] "+title,
+              body:JSON.stringify({from:env.RESEND_FROM,to:[env.RESEND_TO || "qiao7602@gmail.com"],subject:"[Quizzy World 投稿] "+title,
                 text:"投稿："+title+"\n\n內容：\n"+detail+"\n\nEmail："+(email||"未提供")+"\n\n投稿已存入網站資料庫。" })
             });
             notified = mail.ok;
