@@ -328,6 +328,13 @@ button:active:not(:disabled){transform:translateY(0) scale(.97)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.qw-reveal{opacity:1;transform:none}}
 @media(max-width:520px){.hero-art:hover img{transform:none}.quiz-card:hover,.stat:hover,.medal-item:hover{transform:translateY(-2px)}}
 
+
+/* ASH STUDIO simplified services and dark pricing panel */
+.services-type-card{align-items:flex-start;flex-direction:column;gap:5px}.services-type-card h4{margin:0;font-size:13px}.services-type-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.services-pricing-dark{background:#25243a;color:#fff;padding:24px;border-radius:20px;border:1px solid #45415e;box-shadow:0 14px 34px rgba(37,36,58,.16)}
+.services-pricing-dark .services-price-heading h3{color:#fff}.services-pricing-dark .services-kicker{color:#c9b8ff}.services-pricing-dark .services-price-intro{color:#d5d0e4;font-size:13px;line-height:1.7;margin:0 0 16px}.services-pricing-dark .services-offer{background:#433b60;color:#e3d7ff}
+.services-pricing-dark .services-prices{grid-template-columns:repeat(2,minmax(0,1fr))}.services-pricing-dark .services-price-card{background:#35334b;border:1px solid #4b4763;padding:18px;border-radius:16px}.services-pricing-dark .services-price-card h4{color:#eee9ff;font-size:13px}.services-pricing-dark .services-price-card p{color:#d5d0e4}.services-pricing-dark .services-price-card strong{color:#fff;font-size:24px}.services-pricing-dark .services-price-card.services-custom{background:#403a59}.services-pricing-dark .services-price-card.services-custom strong{font-size:17px}.services-pricing-dark .services-price-card ul{margin:13px 0 0;padding-left:18px;color:#d5d0e4;font-size:11px;line-height:1.9}.services-pricing-dark .services-note{color:#c8c1da;line-height:1.8}
+@media(max-width:520px){.services-pricing-dark{padding:18px 14px}.services-pricing-dark .services-prices{grid-template-columns:1fr}.services-pricing-dark .services-price-card{padding:15px}}
 </style>
 <style id="god-collection-css">.god-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.god-card{position:relative;overflow:hidden;padding:16px 10px!important;border-radius:18px;background:linear-gradient(145deg,#faf5ff,#fff7f2)!important;min-height:155px}.god-card-art{width:76px!important;height:76px!important;border-radius:22px!important;background:radial-gradient(circle at 30% 25%,#fff,#d8c5f7 45%,#9d82cb)!important;font-size:36px!important;filter:none!important;opacity:1!important;color:#fff;box-shadow:0 8px 20px #b9a2d455}.god-card.locked .god-card-art{background:linear-gradient(145deg,#eee9f5,#d9d1e4)!important;color:#91869f;font-size:30px!important;opacity:.8!important}.god-card.locked{opacity:.85}.god-card strong{font-size:12px!important;margin-top:5px}.god-card small{font-size:10px!important;line-height:1.4}.god-card-number{display:block;margin-top:8px;font-size:9px;color:#a79ab5;letter-spacing:.12em}@media(max-width:600px){.god-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head>
 <body class="view-home">
@@ -361,37 +368,23 @@ button:active:not(:disabled){transform:translateY(0) scale(.97)}
 <section class="box-panel submission-panel" id="quizSubmission"><h2>✨ 心理測驗投稿 ✨</h2><p class="submission-intro">有想測試的主題嗎？歡迎投稿你的心理測驗構想。</p><form id="quizSubmissionForm"><div class="admin-field"><label for="submissionTitle">想投稿的測驗題目 *</label><input id="submissionTitle" maxlength="120" required placeholder="例如：你是哪一種旅行人格？"></div><div class="admin-field"><label for="submissionDetail">題目想法或內容補充 *</label><textarea id="submissionDetail" maxlength="2000" required placeholder="描述你希望測驗的方向、想探討的內容…"></textarea></div><div class="admin-field"><label for="submissionEmail">聯絡 Email（非必填）</label><input id="submissionEmail" type="email" maxlength="254" placeholder="your@email.com"></div><p class="submission-privacy">若未來新增你投稿的題目，所留 Email 僅用於聯繫該項更新資訊，不作其他用途。</p><button class="primary-btn" type="submit">送出投稿</button><p id="submissionStatus" role="status"></p></form></section>
 <section class="web-creation-cta"><div class="web-creation-inner"><div class="web-creation-kicker">✦ WEBSITE CREATION</div><h2>想打造自己的網站？</h2><p>網站設計・建構・客製化，歡迎洽詢合作。</p><a class="web-creation-button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=qiao7602@gmail.com" target="_blank" rel="noopener noreferrer">✉ 聯繫我・需求與報價</a><small><strong>接案初期優惠價格</strong></small></div></section>
 <section id="servicesPage" class="box-panel site-info-page">
-<div class="services-intro"><span class="services-kicker">ASH STUDIO · 欸許工作室</span><h2>網頁設計與製作服務</h2><p>提供個人與小型商業網站設計、製作及修改服務，協助將想法轉化為實用、清楚且易於使用的網站。</p><p>無論是建立新網站、調整現有版面，或新增網站功能，都可以依照需求討論。</p></div>
-<section class="services-block"><h3>網站製作服務</h3><p class="services-section-intro">依照不同需求，協助打造適合的網站。</p><div class="services-type-grid">
-<article class="services-type-card"><div><h4>個人介紹網站</h4><p>展示個人經歷、技能、作品與個人品牌。</p></div></article>
-<article class="services-type-card"><div><h4>小型企業形象網站</h4><p>展示企業、服務、產品與品牌資訊。</p></div></article>
-<article class="services-type-card"><div><h4>作品集網站</h4><p>整理作品、成果及專業能力。</p></div></article>
-<article class="services-type-card"><div><h4>活動介紹網站</h4><p>呈現活動資訊、流程及參與方式。</p></div></article>
-<article class="services-type-card"><div><h4>測驗／問答網站</h4><p>製作互動測驗、結果分析及問答功能。</p></div></article>
-<article class="services-type-card"><div><h4>資訊整理與導航網站</h4><p>將資訊分類、整理，打造方便查找的網站。</p></div></article>
+<div class="services-intro"><span class="services-kicker">ASH STUDIO · 欸許工作室</span><h2>網頁設計與製作服務</h2><p>提供個人與小型商業網站製作、修改及優化服務，協助將想法變成簡單、清楚且好使用的網站。</p><p>不論是想建立新網站、修改現有網站，或增加功能，都可以依照需求討論。</p></div>
+<section class="services-block"><h3>我可以幫你做什麼？</h3><div class="services-type-grid">
+<article class="services-type-card"><div><h4>網站製作</h4><p>個人介紹、店家介紹、作品展示、活動資訊或互動測驗等網站。</p></div></article>
+<article class="services-type-card"><div><h4>網站修改</h4><p>修改網站文字、圖片、版面配置，或調整不理想的設計。</p></div></article>
+<article class="services-type-card"><div><h4>功能新增</h4><p>新增聯絡表單、常見問題、社群連結及其他網站功能。</p></div></article>
+<article class="services-type-card"><div><h4>手機版調整</h4><p>讓網站在手機、平板及電腦上都能正常閱讀與使用。</p></div></article>
+<article class="services-type-card"><div><h4>網站優化</h4><p>改善閱讀方式、頁面配置、載入速度及搜尋的基本設定。</p></div></article>
 </div></section>
-<section class="services-block"><h3>網站修改與優化</h3><p class="services-section-intro">協助改善既有網站的版面、功能及使用體驗。</p><div class="services-type-grid">
-<article class="services-type-card"><h4>現有網站版面修改</h4></article>
-<article class="services-type-card"><h4>CSS 問題修復</h4></article>
-<article class="services-type-card"><h4>網頁新增功能</h4></article>
-<article class="services-type-card"><h4>手機版排版改善</h4></article>
-<article class="services-type-card"><h4>網站內容與介面優化</h4></article>
-<article class="services-type-card"><h4>網站 SEO 基礎優化</h4></article>
-<article class="services-type-card"><h4>Google 搜尋基本設定</h4></article>
-<article class="services-type-card"><h4>網站速度與效能改善</h4></article>
-<article class="services-type-card"><h4>表單設計與整合</h4></article>
-<article class="services-type-card"><h4>FAQ／常見問題頁面</h4></article>
-<article class="services-type-card"><h4>社群連結整合</h4></article>
-<article class="services-type-card"><h4>圖片與素材排版</h4></article>
-</div></section>
-<section class="services-block"><h3>服務項目</h3><ul class="services-list"><li>個人網站製作</li><li>網頁設計與版面調整</li><li>現有網站修改</li><li>新增網站功能</li><li>CSS 樣式調整與問題修復</li><li>網站內容與使用者體驗優化</li></ul></section>
-<section class="services-block"><div class="services-price-heading"><div><span class="services-kicker">EARLY CLIENT OFFER</span><h3>接案初期優惠價格</h3></div><span class="services-offer">初期優惠</span></div><p class="services-price-intro">目前提供接案初期優惠價格，歡迎依照需求洽詢。</p><div class="services-prices"><article class="services-price-card"><h4>簡易網站製作</h4><p><strong>NT$5,000</strong> 起</p></article><article class="services-price-card"><h4>網站修改</h4><p><strong>NT$500</strong> 起</p></article><article class="services-price-card"><h4>功能新增</h4><p><strong>NT$800</strong> 起</p></article><article class="services-price-card"><h4>CSS／排版修復</h4><p><strong>NT$500</strong> 起</p></article><article class="services-price-card services-custom"><h4>客製化需求</h4><p><strong>依需求報價</strong></p></article></div><p class="services-note">價格為起始參考價格，實際費用依網站內容、功能複雜度與需求調整。</p></section>
-<section class="services-block services-scope"><h3>服務範圍說明</h3><div class="services-scope-grid">
-<div class="services-scope-card"><h4>簡易網站製作包含</h4><ul><li>簡易單頁網站</li><li>基本視覺與版面規劃</li><li>基本手機版適配</li><li>基本導覽與區塊設計</li><li>基本聯絡資訊呈現</li><li>合理的修改調整</li></ul></div>
-<div class="services-scope-card"><h4>不包含</h4><ul><li>金流系統</li><li>複雜會員系統</li><li>複雜資料庫</li><li>進階 API 串接</li><li>複雜動畫</li><li>大量頁面</li><li>無限制修改</li></ul></div>
-</div><p class="services-scope-note">超出上述範圍的功能或需求，將另行評估與報價。</p></section>
-<section class="services-block"><h3>合作流程</h3><ol class="services-steps"><li><span>01</span><div class="services-step-copy"><strong>提出需求</strong><small>說明想製作的網站、需要修改的內容或希望新增的功能。</small></div></li><li><span>02</span><div class="services-step-copy"><strong>確認需求與報價</strong><small>依照需求評估可行性、工作範圍及費用。</small></div></li><li><span>03</span><div class="services-step-copy"><strong>開始製作</strong><small>確認後開始設計、製作或修改網站。</small></div></li><li><span>04</span><div class="services-step-copy"><strong>完成與確認</strong><small>完成後確認成果，並交付相關內容。</small></div></li></ol></section>
-<section class="services-contact"><h3>聯絡方式</h3><p>如果有網站製作、修改或功能調整需求，歡迎聯絡洽詢。</p><p class="services-email">Email：<a href="mailto:qiaoqi@gmail.com">qiaoqi@gmail.com</a></p></section></section><footer><div class="footer-brand"><strong>台灣心理測驗網 | Quizzy World 測驗星球</strong><div style="margin-top:5px">© 2026 Quizzy World</div></div><div class="footer-contact"><strong>報價透明｜聯繫方式</strong><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=qiao7602@gmail.com" target="_blank" rel="noopener noreferrer">qiao7602@gmail.com</a></div><div class="disclaimer" data-i18n="disclaimer">本站測驗主要提供自我探索與娛樂用途，不是臨床心理診斷或醫療建議。不同測驗的準確性與適用性各有差異。</div></footer></main>
+<section class="services-block services-pricing-dark"><div class="services-price-heading"><div><span class="services-kicker">EARLY CLIENT OFFER</span><h3>接案初期優惠價格</h3></div><span class="services-offer">初期優惠</span></div><p class="services-price-intro">目前提供接案初期優惠，歡迎依照需求洽詢。</p><div class="services-prices">
+<article class="services-price-card"><h4>簡易網站製作</h4><p><strong>NT$5,000</strong> 起</p><ul><li>一頁式網站製作</li><li>基本版面與視覺設計</li><li>文字及圖片排版</li><li>手機版適配</li><li>基本導覽與聯絡資訊</li><li>交付前修改調整</li></ul></article>
+<article class="services-price-card"><h4>網站修改</h4><p><strong>NT$500</strong> 起</p><ul><li>文字及圖片修改</li><li>版面調整</li><li>區塊位置修改</li><li>網站內容更新</li></ul></article>
+<article class="services-price-card"><h4>功能新增</h4><p><strong>NT$800</strong> 起</p><ul><li>聯絡表單</li><li>FAQ 常見問題</li><li>社群連結整合</li><li>簡單互動功能</li></ul></article>
+<article class="services-price-card"><h4>版面／顯示問題修復</h4><p><strong>NT$500</strong> 起</p><ul><li>文字或圖片位置錯誤</li><li>手機版排版問題</li><li>網站版面錯位</li><li>顏色、間距及樣式調整</li></ul></article>
+<article class="services-price-card services-custom"><h4>客製化需求</h4><p><strong>依需求報價</strong></p><ul><li>依功能與製作難度評估</li><li>確認內容後提供報價</li></ul></article>
+</div><p class="services-note">以上為起始價格，實際費用依需求及製作難度調整。金流、會員系統、複雜資料庫、特殊功能或大量頁面等需求另行報價。</p></section>
+<section class="services-block"><h3>合作流程</h3><ol class="services-steps"><li><span>01</span><div class="services-step-copy"><strong>告訴我你的需求</strong><small>想做什麼網站，或希望修改哪些地方。</small></div></li><li><span>02</span><div class="services-step-copy"><strong>討論與報價</strong><small>確認製作內容、費用及預計完成方式。</small></div></li><li><span>03</span><div class="services-step-copy"><strong>開始製作</strong><small>依照討論好的內容進行設計與製作。</small></div></li><li><span>04</span><div class="services-step-copy"><strong>完成確認</strong><small>確認網站成果，完成交付。</small></div></li></ol></section>
+<section class="services-contact"><h3>聯絡洽詢</h3><p>有網站製作、修改或其他需求，歡迎聯絡。</p><p class="services-email">Email：<a href="mailto:qiaoqi@gmail.com">qiaoqi@gmail.com</a></p></section></section><footer><div class="footer-brand"><strong>台灣心理測驗網 | Quizzy World 測驗星球</strong><div style="margin-top:5px">© 2026 Quizzy World</div></div><div class="footer-contact"><strong>報價透明｜聯繫方式</strong><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=qiao7602@gmail.com" target="_blank" rel="noopener noreferrer">qiao7602@gmail.com</a></div><div class="disclaimer" data-i18n="disclaimer">本站測驗主要提供自我探索與娛樂用途，不是臨床心理診斷或醫療建議。不同測驗的準確性與適用性各有差異。</div></footer></main>
 <div class="overlay" id="quizOverlay"><div class="modal" id="quizModal"><button class="close" onclick="closeOverlay('quizOverlay')">×</button><div id="quizContent"></div></div></div>
 <div class="overlay" id="adminOverlay"><div class="modal"><button class="close" onclick="closeOverlay('adminOverlay')">×</button><div class="modal-kicker">QUIZZY WORLD CMS</div><h2 data-i18n="adminTitle">新增測驗</h2><p class="modal-desc" data-i18n="adminDesc">建立測驗基本資料。此展示版先將資料保存在目前瀏覽器；正式上線後會改由管理員登入並寫入 Cloudflare D1。</p><div class="admin-note" data-i18n="adminWarning">展示版後台沒有登入驗證，不可直接公開作為正式管理系統。題目編輯器與資料庫 API 將在下一階段接上。</div>
 <form id="adminForm" onsubmit="addQuiz(event)"><div class="form-grid">
