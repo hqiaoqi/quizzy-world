@@ -546,17 +546,17 @@ if (
             continue;
           }
 
-          // Confirm category_id exists in D1 before attempting inserts.
-          const categoryRow = await env.DB.prepare("SELECT id FROM categories WHERE id = ? LIMIT 1")
+          // Resolve incoming category slug to the numeric D1 category ID.
+          const categoryRow = await env.DB.prepare("SELECT id FROM categories WHERE slug = ? LIMIT 1")
             .bind(String(quiz.category_id).trim()).first();
           if (!categoryRow) {
-            const categoryList = await env.DB.prepare("SELECT id FROM categories").all();
+            const categoryList = await env.DB.prepare("SELECT id, slug FROM categories").all();
             return json({
               success: false,
-              error: "分類 ID 不存在於資料庫",
+              error: "分類 slug 不存在於資料庫",
               failed_slug: slug,
               incoming_category_id: quiz.category_id,
-              available_category_ids: (categoryList.results || []).map(row => row.id),
+              available_categories: (categoryList.results || []).map(row => ({ id: row.id, slug: row.slug })),
               created_count: created.length,
               created,
               skipped
@@ -569,7 +569,7 @@ if (
               (slug, category_id, cover_image, status, is_featured, scoring_config_json)
             VALUES (?, ?, ?, ?, 0, ?)
           `).bind(
-            slug, quiz.category_id, quiz.cover_image,
+            slug, categoryRow.id, quiz.cover_image,
             quiz.status === "draft" ? "draft" : "published",
             JSON.stringify({ answer_index_to_result_index: [0,1,2,3] })
           ));
