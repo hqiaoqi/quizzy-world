@@ -420,10 +420,10 @@ button:active:not(:disabled){transform:translateY(0) scale(.97)}
     <div class="admin-top"><div class="admin-brand">QUIZZY WORLD · CMS</div><button class="admin-logout" id="adminLogoutButton" type="button">登出</button></div>
     <h1>管理後台</h1>
     <p id="adminWelcome">已登入管理員帳號。</p>
-    <div class="admin-status"><strong>登入驗證成功</strong><br>目前已連接測驗資料庫清單。此階段先提供查看與重新載入，尚未開放新增、編輯、發布或下架。</div>
+    <div class="admin-status"><strong>登入驗證成功</strong><br>已連接測驗資料庫。支援查看、匯出，以及通過管理員驗證的批次匯入。</div>
 
     <section class="admin-submissions-panel"><div class="admin-list-head"><h2>社群投稿收件匣</h2><button class="admin-secondary" id="adminSubmissionsRefresh" type="button">更新投稿</button></div><div id="adminSubmissionList" class="admin-quiz-list">登入後載入投稿。</div></section>
-<div class="admin-list-head"><h2>測驗內容</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="admin-refresh" id="adminExportResultsButton" type="button">匯出結果資料</button><button class="admin-refresh" id="adminRefreshButton" type="button">重新載入</button></div></div>
+<div class="admin-list-head"><h2>測驗內容</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="admin-refresh" id="adminImport17Button" type="button">匯入新增 17 個測驗</button><button class="admin-refresh" id="adminExportResultsButton" type="button">匯出結果資料</button><button class="admin-refresh" id="adminRefreshButton" type="button">重新載入</button></div></div>
     <div id="adminQuizList" class="admin-quiz-list"><div class="admin-list-message">載入測驗清單中…</div></div>
     <p style="margin-top:20px"><a href="/" style="color:#c75e8b;text-decoration:none;font-weight:800">← 返回測驗首頁</a></p>
   </div>
@@ -494,7 +494,7 @@ async function loadData(){
    loadingQuizzes=false;renderCategories();renderQuizzes();renderRanking();renderMedals();
  }
 }
-function quizCoverPath(q){const id=q.slug||q.id;if(["love-expression","love-language","love-style"].includes(id)||q.title==="你的戀愛表達方式是什麼？"||q.title==="你談戀愛後，會變成什麼樣子？"||String(q.title||"").includes("談戀愛後"))return "/assets/love-expression.png";const pngCovers={"animal-vibe":"animal-vibe.png","dream-symbol":"dream-symbol.png","soul-type":"spirtlive.png","career-style":"career-style.png","color-mood":"color-mood.png","friendship":"friendship.png"};return "/assets/covers/"+(pngCovers[id]||`${id}.svg`)}
+function quizCoverPath(q){const cover=String(q.cover_image||"");if(/^\/assets\/[a-z0-9/_-]+\.(?:png|jpe?g|webp|svg)$/i.test(cover))return cover;const id=q.slug||q.id;if(["love-expression","love-language","love-style"].includes(id)||q.title==="你的戀愛表達方式是什麼？"||q.title==="你談戀愛後，會變成什麼樣子？"||String(q.title||"").includes("談戀愛後"))return "/assets/love-expression.png";const pngCovers={"animal-vibe":"animal-vibe.png","dream-symbol":"dream-symbol.png","soul-type":"spirtlive.png","career-style":"career-style.png","color-mood":"color-mood.png","friendship":"friendship.png"};return "/assets/covers/"+(pngCovers[id]||`${id}.svg`)}
 function displayedPlays(q){return Math.max(0,Number(q.plays||0))}
 function title(q){return q.title||q.titleEn||"未命名測驗"}
 function desc(q){return q.desc||q.descEn||""}
@@ -744,6 +744,26 @@ async function handleAdminCreateQuiz(event){
   finally{button.disabled=false;button.textContent="建立測驗";}
 }
 
+async function importAdminQuizzes17(){
+  const token=getAdminToken();
+  if(!token){alert("登入已逾期，請重新登入。");return;}
+  if(!window.confirm("將匯入 17 個心理測驗；已存在的 slug 或名稱會自動略過。要繼續嗎？"))return;
+  const button=document.getElementById("adminImport17Button");
+  button.disabled=true;button.textContent="匯入中…";
+  try{
+    const fileResponse=await fetch("/data/quiz-batch-17.json",{cache:"no-store"});
+    if(!fileResponse.ok)throw new Error("無法讀取 17 筆測驗資料檔。");
+    const batch=await fileResponse.json();
+    const response=await fetch(`${API_BASE}/admin/quizzes/batch`,{method:"POST",headers:{"Authorization":`Bearer ${token}`,"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(batch)});
+    const data=await response.json();
+    if(response.status===401){sessionStorage.removeItem(ADMIN_TOKEN_KEY);sessionStorage.removeItem(ADMIN_EXPIRY_KEY);throw new Error("登入已逾期，請重新登入。");}
+    if(!response.ok||data.success!==true)throw new Error(data.error||`匯入失敗（HTTP ${response.status}）`);
+    alert(`匯入完成：新增 ${data.created_count} 個，略過重複 ${data.skipped_count} 個。`);
+    await loadAdminQuizzes();
+  }catch(error){alert(error.message||"匯入失敗，請稍後再試。");}
+  finally{button.disabled=false;button.textContent="匯入新增 17 個測驗";}
+}
+
 async function exportAdminResults(){
   const button=document.getElementById("adminExportResultsButton");
   const token=getAdminToken();if(!token){alert("登入已逾期，請重新登入。");return;}
@@ -764,6 +784,7 @@ async function initAdminPage(){
   document.getElementById("adminLogoutButton").addEventListener("click",handleAdminLogout);
   document.getElementById("adminRefreshButton").addEventListener("click",loadAdminQuizzes);
   document.getElementById("adminExportResultsButton").addEventListener("click",exportAdminResults);
+  document.getElementById("adminImport17Button").addEventListener("click",importAdminQuizzes17);
   if(!await verifyAdminSession()){document.getElementById("adminLoginCard").hidden=false;document.getElementById("adminDashboard").hidden=true;}
 }
 async function submitQuizIdea(event){event.preventDefault();const status=document.getElementById("submissionStatus");const title=document.getElementById("submissionTitle").value.trim();const detail=document.getElementById("submissionDetail").value.trim();const email=document.getElementById("submissionEmail").value.trim();status.textContent="投稿送出中…";try{const res=await fetch(API_BASE+"/submissions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title,detail,email})});const data=await res.json();if(!res.ok||!data.success)throw new Error(data.error||"送出失敗");event.target.reset();status.textContent=data.notified?"投稿已成功收到，謝謝你的提案！":"投稿已成功收到，謝謝你的提案！（通知郵件暫時未送出，資料已保存。）";}catch(err){status.textContent="投稿送出失敗，請稍後再試。";}}document.getElementById("quizSubmissionForm")?.addEventListener("submit",submitQuizIdea);

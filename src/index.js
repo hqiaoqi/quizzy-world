@@ -142,10 +142,10 @@ async function verifyPassword(password, stored) {
   );
 }
 
-async function readBody(request) {
+async function readBody(request, maxLength = 12000) {
   const length = Number(request.headers.get("Content-Length") || 0);
 
-  if (length > 12000) {
+  if (length > maxLength) {
     throw new Error("Request body too large");
   }
 
@@ -478,6 +478,136 @@ if (
       }
 
       // 管理後台：新增測驗（6 題、每題 4 選項、4 組結果）
+      // 管理後台：批次匯入測驗。每筆以 D1 batch 原子寫入，重送時依 slug/標題跳過已存在資料。
+      if (path === "/api/admin/quizzes/batch" && request.method === "POST") {
+        const admin = await authenticateAdmin(request, env);
+        if (!admin || admin.role !== "admin") return json({ error: "Unauthorized" }, 401, origin);
+
+        const body = await readBody(request, 100000);
+        const quizzes = Array.isArray(body.quizzes) ? body.quizzes : [];
+        if (!quizzes.length || quizzes.length > 20) {
+          return json({ error: "每次需提供 1–20 個測驗" }, 400, origin);
+        }
+
+        const categories = ["personality","love","emotion","subconscious","career","social","fun"];
+        const slugs = new Set();
+        const titles = new Set();
+        for (const quiz of quizzes) {
+          const title = String(quiz.title || "").trim();
+          const slug = String(quiz.slug || "").trim().toLowerCase();
+          const categoryId = String(quiz.category_id || "").trim();
+          const description = String(quiz.description || "").trim();
+          const coverImage = String(quiz.cover_image || "").trim();
+          const questions = Array.isArray(quiz.questions) ? quiz.questions : [];
+          const results = Array.isArray(quiz.results) ? quiz.results : [];
+          const titleKey = title.toLocaleLowerCase();
+
+          if (!title || title.length > 80 || !description || description.length > 300) {
+            return json({ error: "測驗名稱或簡介格式不正確" }, 400, origin);
+          }
+          if (!/^[a-z0-9-]{3,80}$/.test(slug) || slugs.has(slug)) {
+            return json({ error: "Slug 格式錯誤或批次內重複" }, 400, origin);
+          }
+          if (titles.has(titleKey)) return json({ error: "批次內有重複的測驗名稱" }, 400, origin);
+          if (!categories.includes(categoryId)) return json({ error: "請選擇有效的測驗分類" }, 400, origin);
+          if (!/^\/assets\/[a-z0-9/_-]+\.(?:png|jpe?g|webp|svg)$/i.test(coverImage)) {
+            return json({ error: "封面需使用網站內的圖片路徑" }, 400, origin);
+          }
+          if (questions.length !== 7 || results.length !== 4) {
+            return json({ error: "每個測驗必須有 7 題與 4 組結果" }, 400, origin);
+          }
+          for (const question of questions) {
+            if (!String(question.text || "").trim() || !Array.isArray(question.options) ||
+                question.options.length !== 4 || question.options.some(option => !String(option || "").trim())) {
+              return json({ error: "每題都必須填寫題目與 4 個選項" }, 400, origin);
+            }
+          }
+          if (results.some(result => !String(result.title || "").trim() ||
+              !String(result.description || "").trim())) {
+            return json({ error: "請完整填寫 4 組結果名稱與描述" }, 400, origin);
+          }
+          slugs.add(slug);
+          titles.add(titleKey);
+        }
+
+        const created = [];
+        const skipped = [];
+        for (const quiz of quizzes) {
+          const slug = String(quiz.slug).trim().toLowerCase();
+          const title = String(quiz.title).trim();
+          const existing = await env.DB.prepare(`
+            SELECT q.slug, qt.title FROM quizzes q
+            LEFT JOIN quiz_translations qt ON qt.quiz_id = q.id AND qt.language = 'zh-TW'
+            WHERE q.slug = ? OR LOWER(qt.title) = LOWER(?) LIMIT 1
+          `).bind(slug, title).first();
+
+          if (existing) {
+            skipped.push({ slug, title, reason: existing.slug === slug ? "slug_exists" : "title_exists" });
+            continue;
+          }
+
+          const statements = [];
+          statements.push(env.DB.prepare(`
+            INSERT INTO quizzes
+              (slug, category_id, cover_image, status, is_featured, scoring_config_json)
+            VALUES (?, ?, ?, ?, 0, ?)
+          `).bind(
+            slug, quiz.category_id, quiz.cover_image,
+            quiz.status === "draft" ? "draft" : "published",
+            JSON.stringify({ answer_index_to_result_index: [0,1,2,3] })
+          ));
+          statements.push(env.DB.prepare(`
+            INSERT INTO quiz_translations
+              (quiz_id, language, title, description, instructions)
+            VALUES ((SELECT id FROM quizzes WHERE slug = ?), 'zh-TW', ?, ?, ?)
+          `).bind(slug, title, String(quiz.description).trim(), "選擇最符合你的答案，完成所有題目後查看結果。"));
+
+          for (let qi = 0; qi < 7; qi++) {
+            const question = quiz.questions[qi];
+            statements.push(env.DB.prepare(`
+              INSERT INTO questions (quiz_id, question_order, question_type, is_required)
+              VALUES ((SELECT id FROM quizzes WHERE slug = ?), ?, 'single_choice', 1)
+            `).bind(slug, qi + 1));
+            statements.push(env.DB.prepare(`
+              INSERT INTO question_translations (question_id, language, question_text)
+              VALUES ((SELECT id FROM questions WHERE quiz_id = (SELECT id FROM quizzes WHERE slug = ?) AND question_order = ?), 'zh-TW', ?)
+            `).bind(slug, qi + 1, String(question.text).trim()));
+
+            for (let oi = 0; oi < 4; oi++) {
+              const option = String(question.options[oi]).trim();
+              statements.push(env.DB.prepare(`
+                INSERT INTO options (question_id, option_order, label_zh, label_en, score_key, score_value)
+                VALUES ((SELECT id FROM questions WHERE quiz_id = (SELECT id FROM quizzes WHERE slug = ?) AND question_order = ?), ?, ?, ?, ?, ?)
+              `).bind(slug, qi + 1, oi + 1, option, option, String(oi), 0));
+            }
+          }
+
+          for (let ri = 0; ri < 4; ri++) {
+            const result = quiz.results[ri];
+            statements.push(env.DB.prepare(`
+              INSERT INTO results (quiz_id, result_key, criteria_json, result_order)
+              VALUES ((SELECT id FROM quizzes WHERE slug = ?), ?, ?, ?)
+            `).bind(slug, `type-${ri + 1}`, JSON.stringify({ answer_index: ri }), ri + 1));
+            statements.push(env.DB.prepare(`
+              INSERT INTO result_translations (result_id, language, title, description, advice)
+              VALUES ((SELECT id FROM results WHERE quiz_id = (SELECT id FROM quizzes WHERE slug = ?) AND result_order = ?), 'zh-TW', ?, ?, '')
+            `).bind(slug, ri + 1, String(result.title).trim(), String(result.description).trim()));
+          }
+
+          await env.DB.batch(statements);
+          created.push({ slug, title });
+        }
+
+        return json({
+          success: true,
+          requested: quizzes.length,
+          created_count: created.length,
+          skipped_count: skipped.length,
+          created,
+          skipped
+        }, 200, origin);
+      }
+
       if (path === "/api/admin/quizzes" && request.method === "POST") {
         const admin = await authenticateAdmin(request, env);
         if (!admin || admin.role !== "admin") {
