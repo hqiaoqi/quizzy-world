@@ -665,15 +665,41 @@ if (
         )`).run();
         const saved = await env.DB.prepare("INSERT INTO quiz_submissions (title,detail,email) VALUES (?,?,?)").bind(title,detail,email||null).run();
         let notified = false;
-        if (env.RESEND_API_KEY && env.RESEND_FROM) {
-          const mail = await fetch("https://api.resend.com/emails", {
-            method:"POST", headers:{"Authorization":"Bearer "+env.RESEND_API_KEY,"Content-Type":"application/json"},
-            body:JSON.stringify({from:env.RESEND_FROM,to:["hqiaoqi@gmail.com"],subject:"[Quizzy World 投稿] "+title,
-              text:"投稿："+title+"\n\n內容：\n"+detail+"\n\nEmail："+(email||"未提供")+"\n\n投稿已存入網站資料庫。" })
+        let notificationStatus = "not_configured";
+        const missingEmailConfig = [];
+        if (!env.RESEND_API_KEY) missingEmailConfig.push("RESEND_API_KEY");
+        if (!env.RESEND_FROM) missingEmailConfig.push("RESEND_FROM");
+        if (missingEmailConfig.length) {
+          console.error("submission_email_not_configured", {
+            submissionId: saved.meta?.last_row_id,
+            missing: missingEmailConfig
           });
-          notified = mail.ok;
+        } else {
+          try {
+            const mail = await fetch("https://api.resend.com/emails", {
+              method:"POST", headers:{"Authorization":"Bearer "+env.RESEND_API_KEY,"Content-Type":"application/json"},
+              body:JSON.stringify({from:env.RESEND_FROM,to:[env.RESEND_TO || "hqiaoqi@gmail.com"],subject:"[Quizzy World 投稿] "+title,
+                text:"投稿："+title+"\n\n內容：\n"+detail+"\n\nEmail："+(email||"未提供")+"\n\n投稿已存入網站資料庫。" })
+            });
+            notified = mail.ok;
+            notificationStatus = mail.ok ? "sent" : "failed";
+            if (!mail.ok) {
+              const errorText = (await mail.text()).slice(0, 500);
+              console.error("submission_email_api_error", {
+                submissionId: saved.meta?.last_row_id,
+                status: mail.status,
+                response: errorText
+              });
+            }
+          } catch (error) {
+            notificationStatus = "failed";
+            console.error("submission_email_request_failed", {
+              submissionId: saved.meta?.last_row_id,
+              message: error instanceof Error ? error.message : String(error)
+            });
+          }
         }
-        return json({success:true,id:saved.meta?.last_row_id,notified},201,origin);
+        return json({success:true,id:saved.meta?.last_row_id,notified,notificationStatus},201,origin);
       }
 
       if (path === "/api/admin/submissions" && request.method === "GET") {
