@@ -2,7 +2,7 @@
   "version": 1,
   "quizzes": [
     {
-      "title": "你在陌生環境的第一印象？",
+      "title": "第一次見面，你給人的印象是什麼？",
       "slug": "stranger-first-face",
       "category_id": "personality",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
@@ -93,7 +93,7 @@
       ]
     },
     {
-      "title": "你的性格像哪種天氣？",
+      "title": "如果你的性格是一種天氣，會是？",
       "slug": "weather-personality",
       "category_id": "personality",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
@@ -184,7 +184,7 @@
       ]
     },
     {
-      "title": "你做決定靠什麼？",
+      "title": "選擇困難時，你的腦袋在想什麼？",
       "slug": "decision-compass",
       "category_id": "personality",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
@@ -275,7 +275,7 @@
       ]
     },
     {
-      "title": "你需要哪種戀愛安全感？",
+      "title": "談戀愛時，你最缺哪一種安全感？",
       "slug": "love-security",
       "category_id": "love",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
@@ -366,7 +366,7 @@
       ]
     },
     {
-      "title": "你的戀愛旅行風格",
+      "title": "如果和另一半旅行，你會是哪種旅伴？",
       "slug": "love-journey",
       "category_id": "love",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
@@ -457,7 +457,7 @@
       ]
     },
     {
-      "title": "你容易被哪種戀愛氛圍吸引？",
+      "title": "哪種戀愛氛圍最容易讓你暈船？",
       "slug": "love-atmosphere",
       "category_id": "love",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
@@ -548,7 +548,7 @@
       ]
     },
     {
-      "title": "失控時，你如何找回自己？",
+      "title": "人生突然失控，你會怎麼救場？",
       "slug": "life-reset",
       "category_id": "emotion",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
@@ -639,7 +639,7 @@
       ]
     },
     {
-      "title": "你需要哪種能量補給？",
+      "title": "你的精神電量，要靠什麼充回來？",
       "slug": "energy-refill",
       "category_id": "emotion",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
@@ -730,7 +730,7 @@
       ]
     },
     {
-      "title": "你如何處理說不出口的情緒？",
+      "title": "那些說不出口的情緒，你都藏去哪了？",
       "slug": "unspoken-feelings",
       "category_id": "emotion",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
@@ -821,7 +821,7 @@
       ]
     },
     {
-      "title": "你的內心房間是什麼樣子？",
+      "title": "打開你的內心房間，裡面長什麼樣？",
       "slug": "inner-room",
       "category_id": "subconscious",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
@@ -912,7 +912,7 @@
       ]
     },
     {
-      "title": "你反覆遇見的生活課題？",
+      "title": "人生一直重播的，是哪一道課題？",
       "slug": "recurring-lessons",
       "category_id": "subconscious",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
@@ -1003,7 +1003,7 @@
       ]
     },
     {
-      "title": "不看薪水，你想發揮什麼能力？",
+      "title": "如果不為薪水，你最想做什麼？",
       "slug": "talent-without-pay",
       "category_id": "career",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
@@ -1094,7 +1094,7 @@
       ]
     },
     {
-      "title": "你在團隊中的角色？",
+      "title": "在團隊裡，你是那個不可缺少的角色？",
       "slug": "team-role",
       "category_id": "career",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
@@ -1185,7 +1185,7 @@
       ]
     },
     {
-      "title": "你是朋友眼中的哪種人？",
+      "title": "在朋友眼中，你到底是什麼角色？",
       "slug": "friend-presence",
       "category_id": "social",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
@@ -1276,7 +1276,7 @@
       ]
     },
     {
-      "title": "你重視友情的哪些條件？",
+      "title": "你的友情耐久度，靠什麼維持？",
       "slug": "lasting-friendship",
       "category_id": "social",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
@@ -1367,7 +1367,7 @@
       ]
     },
     {
-      "title": "你是哪種星球居民？",
+      "title": "如果住在外星球，你會是哪種居民？",
       "slug": "planet-resident",
       "category_id": "fun",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
@@ -1458,7 +1458,7 @@
       ]
     },
     {
-      "title": "你的主角光環是哪一種？",
+      "title": "你的人生主角設定，究竟是哪一款？",
       "slug": "main-character",
       "category_id": "fun",
       "cover_image": "/assets/covers/quizzy-purple-starfield.png",
