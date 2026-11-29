@@ -475,6 +475,21 @@ button:active:not(:disabled){transform:translateY(0) scale(.97)}
 #servicesPage .services-steps{width:100%!important}
 @media(max-width:800px){#servicesPage{padding:clamp(16px,3vw,28px)!important}#servicesPage .services-intro{grid-template-columns:1fr!important;column-gap:0!important}#servicesPage .services-intro .services-kicker,#servicesPage .services-intro h2,#servicesPage .services-intro p{grid-column:1!important}#servicesPage .services-work-item{grid-template-columns:1fr!important}#servicesPage .services-prices{grid-template-columns:1fr!important}}
 @media(min-width:801px){#servicesPage .services-prices{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* Refined editorial styling for price-inclusions section: typography hierarchy, airy spacing */
+#servicesPage .services-included{margin:clamp(36px,5vw,64px) 0!important;padding:clamp(20px,3vw,36px) 0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
+#servicesPage .services-included-heading{max-width:740px!important;margin-bottom:clamp(24px,3vw,38px)!important}
+#servicesPage .services-included-heading .services-kicker{display:block!important;font-size:10px!important;letter-spacing:.2em!important;font-weight:700!important;opacity:.75!important;margin-bottom:12px!important}
+#servicesPage .services-included-heading h3{font-size:clamp(22px,2.6vw,30px)!important;font-weight:650!important;letter-spacing:-.025em!important;line-height:1.35!important;margin:0 0 14px!important}
+#servicesPage .services-included-heading p{font-size:14px!important;font-weight:400!important;color:var(--muted)!important;line-height:1.9!important;margin:0!important}
+#servicesPage .services-included-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(20px,3vw,36px)!important;margin-top:0!important}
+#servicesPage .services-included-grid>div{position:relative!important;display:flex!important;flex-direction:column!important;gap:9px!important;padding:16px 12px 18px 0!important;border-top:1px solid var(--line)!important;min-width:0!important}
+#servicesPage .services-included-grid>div>span{font-size:11px!important;letter-spacing:.16em!important;color:#a58ab9!important;font-weight:650!important;margin-bottom:3px!important}
+#servicesPage .services-included-grid strong{font-size:15px!important;font-weight:600!important;letter-spacing:.01em!important;line-height:1.5!important;color:var(--ink)!important}
+#servicesPage .services-included-grid p{font-size:13px!important;font-weight:400!important;color:var(--muted)!important;line-height:1.9!important;margin:0!important}
+#servicesPage .services-included-note{margin-top:clamp(24px,3vw,36px)!important;padding-left:14px!important;border-left:2px solid #b49acb!important;font-size:12px!important;font-weight:400!important;line-height:1.9!important;color:var(--muted)!important}
+@media(max-width:650px){#servicesPage .services-included-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}}
+@media(max-width:460px){#servicesPage .services-included-grid{grid-template-columns:1fr!important;gap:14px!important}}
 </style>
 <style id="god-collection-css">.god-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.god-card{position:relative;overflow:hidden;padding:16px 10px!important;border-radius:18px;background:linear-gradient(145deg,#faf5ff,#fff7f2)!important;min-height:155px}.god-card-art{width:76px!important;height:76px!important;border-radius:22px!important;background:radial-gradient(circle at 30% 25%,#fff,#d8c5f7 45%,#9d82cb)!important;font-size:36px!important;filter:none!important;opacity:1!important;color:#fff;box-shadow:0 8px 20px #b9a2d455}.god-card.locked .god-card-art{background:linear-gradient(145deg,#eee9f5,#d9d1e4)!important;color:#91869f;font-size:30px!important;opacity:.8!important}.god-card.locked{opacity:.85}.god-card strong{font-size:12px!important;margin-top:5px}.god-card small{font-size:10px!important;line-height:1.4}.god-card-number{display:block;margin-top:8px;font-size:9px;color:#a79ab5;letter-spacing:.12em}@media(max-width:600px){.god-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head>
 <body class="view-home">
