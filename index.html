@@ -785,6 +785,7 @@ function showResult(){
 }
 async function resultImageBlob(id,idx){
  const q=currentQuiz||quizzes.find(x=>String(x.slug||x.id)===String(id)),r=q?.results?.[idx]||{name:"你的專屬類型",emoji:"✨",desc:""};
+ if(q&&(q.title||"").includes("陌生環境")){const file=["Quiet Observer.png","Warm Connector.png","Free Explorer.png","Calm Organizer.png"][idx];const response=await fetch("/assets/results/"+encodeURIComponent(file));if(!response.ok)throw new Error("結果圖片載入失敗");return await response.blob();}
  if(q&&String(q.slug||q.id)==="dream-symbol"){const file=["cloud-garden.png","secret-forest.png","deep-sea-palace.png","stardust-castle.png"][idx];const response=await fetch("/assets/results/"+file);if(!response.ok)throw new Error("結果圖片載入失敗");return await response.blob();}
  if(q&&String(q.slug||q.id)==="love-language"){const file=["companion-lover.png","thoughtful-doer.png","romantic-expressor.png","free-spirit-lover.png"][idx];const response=await fetch("/assets/results/"+file);if(!response.ok)throw new Error("結果圖片載入失敗");return await response.blob();}
  if(q&&String(q.slug||q.id)==="color-mood"){const file=["mint-green.png","sunny-yellow.png","sunset-pink.png","quiet-blue.png"][idx];const response=await fetch("/assets/results/"+file);if(!response.ok)throw new Error("結果圖片載入失敗");return await response.blob();}
